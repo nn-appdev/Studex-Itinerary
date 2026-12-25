@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Draft Itinerary IAICP ke-6 — 3 Negara (Malaysia, Singapura, Thailand)</title>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & DYNAMIC PAGE THEMES (100% Offline, Safari-Optimized)
+       ========================================================================== */
+    :root {
+      --sidebar-w: 296px;
+      --mobile-header-h: 58px;
+      --pillbar-h: 50px;
+      --bottom-bar-h: 68px;
+
+      /* Base Neutral Palette */
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-soft: #e2e8f0;
+      --border-mid: #cbd5e1;
+
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+
+      --navy-950: #080f1e;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+
+      /* Dynamic Theme Accent (Default: Navy-Blue) */
+      --theme-grad: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0284c7 100%);
+      --theme-btn-grad: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      --theme-accent: #1d4ed8;
+      --theme-soft-bg: #eff6ff;
+      --theme-soft-border: #bfdbfe;
+      --theme-soft-text: #1e40af;
+
+      /* Category Chips */
+      --cat-flight-bg: #dbeafe;   --cat-flight-fg: #1d4ed8;   --cat-flight-dot: #2563eb;
+      --cat-immig-bg: #fee2e2;    --cat-immig-fg: #b91c1c;    --cat-immig-dot: #dc2626;
+      --cat-ibadah-bg: #d1fae5;   --cat-ibadah-fg: #047857;   --cat-ibadah-dot: #059669;
+      --cat-makan-bg: #fef3c7;    --cat-makan-fg: #b45309;    --cat-makan-dot: #d97706;
+      --cat-wisata-bg: #e0e7ff;   --cat-wisata-fg: #4338ca;   --cat-wisata-dot: #4f46e5;
+      --cat-edukasi-bg: #f3e8ff;  --cat-edukasi-fg: #7e22ce;  --cat-edukasi-dot: #9333ea;
+      --cat-hotel-bg: #f1f5f9;    --cat-hotel-fg: #334155;    --cat-hotel-dot: #475569;
+      --cat-wajib-bg: #ffedd5;    --cat-wajib-fg: #c2410c;    --cat-wajib-dot: #ea580c;
+
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Theme Variants per Country / Page */
+    body[data-theme="navy"] {
+      --theme-grad: linear-gradient(135deg, #0f172a 0%, #1d4ed8 58%, #0284c7 100%);
+      --theme-btn-grad: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      --theme-accent: #1d4ed8;
+      --theme-soft-bg: #eff6ff;
+      --theme-soft-border: #bfdbfe;
+      --theme-soft-text: #1e40af;
+    }
+
+    body[data-theme="malaysia"] {
+      --theme-grad: linear-gradient(135deg, #064e3b 0%, #059669 55%, #0d9488 100%);
+      --theme-btn-grad: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      --theme-accent: #059669;
+      --theme-soft-bg: #ecfdf5;
+      --theme-soft-border: #a7f3d0;
+      --theme-soft-text: #065f46;
+    }
+
+    body[data-theme="singapore"] {
+      --theme-grad: linear-gradient(135deg, #881337 0%, #e11d48 55%, #f97316 100%);
+      --theme-btn-grad: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
+      --theme-accent: #e11d48;
+      --theme-soft-bg: #fff1f2;
+      --theme-soft-border: #fecdd3;
+      --theme-soft-text: #9f1239;
+    }
+
+    body[data-theme="thailand"] {
+      --theme-grad: linear-gradient(135deg, #312e81 0%, #4f46e5 52%, #d97706 100%);
+      --theme-btn-grad: linear-gradient(135deg, #4f46e5 0%, #d97706 100%);
+      --theme-accent: #4f46e5;
+      --theme-soft-bg: #eef2ff;
+      --theme-soft-border: #c7d2fe;
+      --theme-soft-text: #3730a3;
+    }
+
+    body[data-theme="info"] {
+      --theme-grad: linear-gradient(135deg, #1e293b 0%, #334155 55%, #b45309 100%);
+      --theme-btn-grad: linear-gradient(135deg, #334155 0%, #b45309 100%);
+      --theme-accent: #b45309;
+      --theme-soft-bg: #fffbeb;
+      --theme-soft-border: #fde68a;
+      --theme-soft-text: #92400e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    body.drawer-open {
+      overflow: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      font-size: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ==========================================================================
+       2. APP SHELL: MOBILE HEADER, PILL BAR, SIDEBAR, MAIN AREA
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    /* Mobile & iPad Sticky Top Header (< 1024px) */
+    .mobile-header {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 42;
+      min-height: calc(var(--mobile-header-h) + env(safe-area-inset-top, 0px));
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-left: 12px;
+      padding-right: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mobile-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mobile-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s, transform 0.12s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .mobile-title-wrap {
+      min-width: 0;
+    }
+
+    .mobile-brand {
+      font-size: 14.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    .mobile-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Mobile Quick-Jump Horizontal Pill Bar (< 768px) */
+    .quick-pill-bar {
+      display: none;
+      position: fixed;
+      top: calc(var(--mobile-header-h) + env(safe-area-inset-top, 0px));
+      left: 0;
+      right: 0;
+      z-index: 41;
+      height: var(--pillbar-h);
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 0 10px;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .quick-pill-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-pill {
+      flex-shrink: 0;
+      min-height: 34px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      color: var(--text-body);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .quick-pill.is-active {
+      background: var(--theme-btn-grad);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+    }
+
+    /* Drawer Backdrop */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 48;
+      background: rgba(8, 15, 30, 0.65);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.is-visible {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Sidebar (Fixed on Laptop > 1024px) */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      z-index: 50;
+      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 55%, #162238 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sidebar-header {
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .sidebar-brand-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 4px;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .sidebar-brand-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin: 0 0 10px;
+    }
+
+    .sidebar-flags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .flag-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+    }
+
+    .sidebar-close-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Sidebar Search */
+    .sidebar-search-wrap {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .search-field {
+      position: relative;
+    }
+
+    .search-field svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    .sidebar-search-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 34px 8px 36px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      font-size: 13px;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.18s, background-color 0.18s;
+    }
+
+    .sidebar-search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .sidebar-search-input:focus {
+      outline: none;
+      border-color: #60a5fa;
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .search-clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .search-results-box {
+      display: none;
+      margin-top: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #0b1324;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 12px;
+      padding: 6px;
+    }
+
+    .search-results-box.is-visible {
+      display: block;
+    }
+
+    .search-result-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #f1f5f9;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color 0.15s;
+    }
+
+    .search-result-item:hover {
+      background: rgba(59, 130, 246, 0.25);
+    }
+
+    .sr-page {
+      font-size: 11px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .sr-text {
+      font-size: 12.5px;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .sr-empty {
+      padding: 12px 10px;
+      font-size: 12.5px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* Sidebar Navigation List */
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 12px 14px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      padding: 4px 10px 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav-btn.is-active {
+      background: var(--theme-btn-grad);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-flag {
+      font-size: 16px;
+      line-height: 1;
+      flex-shrink: 0;
+      width: 24px;
+      text-align: center;
+    }
+
+    .nav-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nav-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-meta {
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .nav-btn.is-active .nav-meta {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Sidebar Footer */
+    .sidebar-footer {
+      padding: 12px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: rgba(8, 15, 30, 0.5);
+    }
+
+    .side-action-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .side-action-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .side-action-btn.is-primary {
+      background: var(--theme-btn-grad);
+      border-color: transparent;
+    }
+
+    .side-action-btn.is-active-mode {
+      background: #0d9488;
+      border-color: #14b8a6;
+    }
+
+    /* ==========================================================================
+       3. MAIN CONTENT AREA & EYE-CATCHING HERO BANNER
+       ========================================================================== */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      padding: 26px 28px 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .content-wrapper {
+      width: 100%;
+      max-width: 920px;
+    }
+
+    .main-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .breadcrumb strong {
+      color: var(--theme-accent);
+    }
+
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+
+    /* Page Card with Glassmorphism Hero */
+    .page-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      margin-bottom: 24px;
+      animation: fadeSlideUp 0.26s ease-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-hero {
+      position: relative;
+      padding: 28px 28px 24px;
+      background: var(--theme-grad);
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    /* Subtle decorative radial pattern */
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 88% 18%, rgba(255, 255, 255, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 12% 95%, rgba(255, 255, 255, 0.14) 0%, transparent 38%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.18);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 680px;
+    }
+
+    .hero-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hero-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.28);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .page-body {
+      padding: 24px 28px 28px;
+    }
+
+    /* ==========================================================================
+       4. SUMMARY STATS, ROUTE MAP, CALLOUTS, CHECKLIST, TIMELINE
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 14px;
+      text-align: center;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--theme-accent);
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--theme-accent);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .section-heading {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Visual Route Chain */
+    .route-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 14px 16px;
+      background: var(--theme-soft-bg);
+      border: 1px solid var(--theme-soft-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 22px;
+    }
+
+    .route-stop {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--theme-soft-text);
+      background: #ffffff;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--theme-soft-border);
+    }
+
+    .route-arrow {
+      color: var(--theme-accent);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    /* Clickable 8-Day Cards */
+    .day-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .day-jump-card {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .day-jump-card:hover {
+      border-color: var(--theme-accent);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-2px);
+    }
+
+    .djc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .djc-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--theme-soft-text);
+      background: var(--theme-soft-bg);
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .djc-date {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .djc-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .djc-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Callout Boxes */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border: 1px solid transparent;
+    }
+
+    .callout.warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+      border-left: 4px solid #d97706;
+      color: #92400e;
+    }
+
+    .callout.danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+      border-left: 4px solid #dc2626;
+      color: #991b1b;
+    }
+
+    .callout.info {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      border-left: 4px solid #2563eb;
+      color: #1e40af;
+    }
+
+    .callout-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 3px;
+    }
+
+    .callout-desc {
+      font-size: 13px;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Reminders Grid (Summary) */
+    .reminders-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .reminder-pill-card {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .reminder-pill-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: #92400e;
+      margin-bottom: 2px;
+    }
+
+    .reminder-pill-card span {
+      font-size: 12.5px;
+      color: #78350f;
+    }
+
+    /* Interactive Checklist */
+    .checklist-progress {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 150px;
+      height: 11px;
+      background: var(--border-soft);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #059669);
+      border-radius: var(--radius-pill);
+      transition: width 0.25s ease;
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .check-card:hover {
+      border-color: var(--theme-accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .check-card.is-checked {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .check-card input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0;
+      accent-color: #059669;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 2px;
+    }
+
+    .check-card.is-checked .check-title {
+      text-decoration: line-through;
+      color: #065f46;
+    }
+
+    .check-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Visual Timeline */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--theme-accent), var(--border-mid));
+      opacity: 0.45;
+    }
+
+    .tl-item {
+      position: relative;
+      padding-left: 36px;
+      padding-bottom: 14px;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: 4px;
+      top: 14px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--theme-accent);
+      z-index: 1;
+      box-shadow: 0 0 0 3px #ffffff;
+    }
+
+    .tl-item.cat-flight .tl-dot { border-color: var(--cat-flight-dot); }
+    .tl-item.cat-immig .tl-dot { border-color: var(--cat-immig-dot); }
+    .tl-item.cat-ibadah .tl-dot { border-color: var(--cat-ibadah-dot); }
+    .tl-item.cat-makan .tl-dot { border-color: var(--cat-makan-dot); }
+    .tl-item.cat-wisata .tl-dot { border-color: var(--cat-wisata-dot); }
+    .tl-item.cat-edukasi .tl-dot { border-color: var(--cat-edukasi-dot); }
+    .tl-item.cat-hotel .tl-dot { border-color: var(--cat-hotel-dot); }
+    .tl-item.cat-wajib .tl-dot { border-color: var(--cat-wajib-dot); }
+
+    .tl-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .tl-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-mid);
+    }
+
+    .tl-item.is-highlight .tl-card {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .tl-item.is-option-box .tl-card {
+      background: #faf5ff;
+      border: 1.5px dashed #a855f7;
+    }
+
+    .tl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+
+    .tl-time {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: var(--navy-900);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cat-badge.flight { background: var(--cat-flight-bg); color: var(--cat-flight-fg); }
+    .cat-badge.immig { background: var(--cat-immig-bg); color: var(--cat-immig-fg); }
+    .cat-badge.ibadah { background: var(--cat-ibadah-bg); color: var(--cat-ibadah-fg); }
+    .cat-badge.makan { background: var(--cat-makan-bg); color: var(--cat-makan-fg); }
+    .cat-badge.wisata { background: var(--cat-wisata-bg); color: var(--cat-wisata-fg); }
+    .cat-badge.edukasi { background: var(--cat-edukasi-bg); color: var(--cat-edukasi-fg); }
+    .cat-badge.hotel { background: var(--cat-hotel-bg); color: var(--cat-hotel-fg); }
+    .cat-badge.wajib { background: var(--cat-wajib-bg); color: var(--cat-wajib-fg); }
+
+    .opt-pill {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .tl-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .tl-note {
+      font-size: 13px;
+      color: var(--text-body);
+      margin: 4px 0 0;
+      line-height: 1.48;
+    }
+
+    /* Tables & Disclaimer */
+    .data-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 480px;
+    }
+
+    .data-table th {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .data-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text-body);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .disclaimer-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      border-left: 5px solid #f59e0b;
+    }
+
+    .disclaimer-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fcd34d;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .disclaimer-box p {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .disclaimer-box p:last-child {
+      margin-bottom: 0;
+      color: #94a3b8;
+      font-size: 12.5px;
+    }
+
+    /* ==========================================================================
+       5. NAVIGATION BAR: DESKTOP PAGER & MOBILE FLOATING BOTTOM BAR
+       ========================================================================== */
+    .desktop-pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pager-btn {
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .pager-btn:hover:not(:disabled) {
+      border-color: var(--theme-accent);
+      color: var(--theme-accent);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pager-btn.is-next {
+      background: var(--theme-btn-grad);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+    }
+
+    .pager-btn.is-next:hover:not(:disabled) {
+      color: #ffffff;
+      filter: brightness(1.06);
+    }
+
+    .pager-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .pager-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Floating Bottom Bar for Mobile (< 768px) */
+    .mobile-bottom-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 42;
+      min-height: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom, 0px));
+      padding-top: 8px;
+      padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+      padding-left: 12px;
+      padding-right: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mob-btn {
+      min-height: 46px;
+      padding: 9px 14px;
+      border-radius: 13px;
+      border: 1px solid var(--border-mid);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: transform 0.12s;
+    }
+
+    .mob-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .mob-btn.is-next {
+      background: var(--theme-btn-grad);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+
+    .mob-btn:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    .mob-pos-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-body);
+      background: var(--bg-page);
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 125px;
+    }
+
+    /* ==========================================================================
+       6. RESPONSIVE BREAKPOINTS (iPad 768-1024px & HP < 768px)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .mobile-header {
+        display: flex;
+      }
+
+      .sidebar {
+        transform: translateX(-105%);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close-btn {
+        display: inline-flex;
+      }
+
+      .main-area {
+        margin-left: 0;
+        padding-top: calc(var(--mobile-header-h) + env(safe-area-inset-top, 0px) + 18px);
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .quick-pill-bar {
+        display: flex;
+      }
+
+      .main-area {
+        padding-top: calc(var(--mobile-header-h) + var(--pillbar-h) + env(safe-area-inset-top, 0px) + 14px);
+        padding-left: 12px;
+        padding-right: 12px;
+        padding-bottom: calc(var(--bottom-bar-h) + env(safe-area-inset-bottom, 0px) + 20px);
+      }
+
+      .main-topbar {
+        display: none;
+      }
+
+      .page-hero {
+        padding: 20px 18px 18px;
+      }
+
+      .page-body {
+        padding: 18px 16px 22px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .day-cards-grid,
+      .reminders-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .desktop-pager {
+        display: none;
+      }
+
+      .mobile-bottom-bar {
+        display: flex;
+      }
+
+      .mobile-bottom-bar.is-hidden-all {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       7. PRINT / SAVE AS PDF (Clean, Ink-Friendly, Prints All 11 Sections)
+       ========================================================================== */
+    @media print {
+      @page {
+        margin: 12mm;
+        size: A4 portrait;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10.5pt;
+      }
+
+      .sidebar,
+      .mobile-header,
+      .quick-pill-bar,
+      .mobile-bottom-bar,
+      .drawer-backdrop,
+      .main-topbar,
+      .desktop-pager {
+        display: none !important;
+      }
+
+      .main-area {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+
+      .content-wrapper {
+        max-width: 100% !important;
+      }
+
+      .page-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        margin-bottom: 18px !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .page-hero {
+        background: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .tl-item, .stat-card, .callout, .disclaimer-box {
+        page-break-inside: avoid;
+        break-inside: avoid;
+      }
+
+      .cat-badge, .tl-time, .callout, .disclaimer-box, .disclaimer-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body data-theme="navy">
+
+  <!-- Mobile & iPad Sticky Top Header -->
+  <header class="mobile-header" aria-label="Navigasi Atas">
+    <div class="mobile-header-left">
+      <button type="button" class="icon-btn" id="openDrawerBtn" aria-label="Buka Menu Navigasi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="mobile-title-wrap">
+        <div class="mobile-brand">IAICP ke-6 · 3 Negara</div>
+        <div class="mobile-sub" id="mobileHeaderSub">Ringkasan Perjalanan · 24–31 Mei 2027</div>
+      </div>
+    </div>
+    <div class="mobile-header-actions">
+      <button type="button" class="icon-btn" id="mobileToggleAllBtn" aria-label="Lihat Semua Halaman" title="Lihat Semua / Per Halaman">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="18" height="7" rx="1.5"></rect>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="mobilePrintBtn" aria-label="Cetak atau Simpan PDF" title="Cetak / Simpan PDF">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Quick-Jump Horizontal Pill Bar -->
+  <nav class="quick-pill-bar" id="quickPillBar" aria-label="Lompat Cepat Per Hari">
+    <!-- Rendered by JS -->
+  </nav>
+
+  <!-- Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ======================================================================
+         SIDEBAR NAVIGATION (11 BAGIAN TANPA LABEL "BAB")
+         ====================================================================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Itinerary">
+      <div class="sidebar-header">
+        <div>
+          <span class="brand-badge">✈️ 24 – 31 Mei 2027</span>
+          <h1 class="sidebar-brand-title">IAICP ke-6 Itinerary</h1>
+          <p class="sidebar-brand-sub">44+1 (45 Peserta) · 8 Hari</p>
+          <div class="sidebar-flags">
+            <span class="flag-chip">🇲🇾 MY</span>
+            <span class="flag-chip">🇸🇬 SG</span>
+            <span class="flag-chip">🇹🇭 TH</span>
+            <span class="flag-chip">🇮🇩 ID</span>
+          </div>
+        </div>
+        <button type="button" class="sidebar-close-btn" id="closeDrawerBtn" aria-label="Tutup Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Real-time Global Search -->
+      <div class="sidebar-search-wrap">
+        <div class="search-field">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="globalSearch"
+            class="sidebar-search-input"
+            placeholder="Cari hotel, lokasi, jadwal..."
+            autocomplete="off"
+            aria-label="Cari jadwal di seluruh hari"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Hapus pencarian">&times;</button>
+        </div>
+        <div id="searchResultsBox" class="search-results-box" role="listbox" aria-label="Hasil Pencarian"></div>
+      </div>
+
+      <!-- 11 Sections Navigation -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Rencana Perjalanan</div>
+        <ul class="nav-list" id="sidebarNavList">
+          <!-- Rendered by JS -->
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer Buttons -->
+      <div class="sidebar-footer">
+        <button type="button" class="side-action-btn" id="toggleViewModeBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="18" height="7" rx="1.5"></rect>
+          </svg>
+          <span id="toggleViewModeText">Lihat Semua</span>
+        </button>
+
+        <button type="button" class="side-action-btn is-primary" id="printPdfBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Cetak / Simpan PDF</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         MAIN CONTENT AREA
+         ====================================================================== -->
+    <main class="main-area" id="mainArea">
+      <div class="content-wrapper">
+        <div class="main-topbar">
+          <div class="breadcrumb" id="breadcrumbText">IAICP ke-6 &rsaquo; <strong>Ringkasan Perjalanan</strong></div>
+          <span class="kbd-hint">Tip: Gunakan tombol panah ← / → untuk berpindah</span>
+        </div>
+
+        <!-- Dynamic Page Content -->
+        <div id="pageContent"></div>
+
+        <!-- Desktop & iPad Navigation Buttons -->
+        <div class="desktop-pager" id="desktopPager">
+          <button type="button" class="pager-btn" id="prevPageBtn">← Sebelumnya</button>
+          <span class="pager-status" id="desktopPagerStatus">Ringkasan · 1/11</span>
+          <button type="button" class="pager-btn is-next" id="nextPageBtn">Selanjutnya →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Floating Bottom Navigation Bar for Mobile (< 768px) -->
+  <nav class="mobile-bottom-bar" id="mobileBottomBar" aria-label="Navigasi Halaman Mobile">
+    <button type="button" class="mob-btn" id="mobPrevBtn">← Sebelumnya</button>
+    <span class="mob-pos-pill" id="mobPosText">Ringkasan · 1/11</span>
+    <button type="button" class="mob-btn is-next" id="mobNextBtn">Selanjutnya →</button>
+  </nav>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT ES6 (Zero External Dependencies, Safari Private Safe)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         CATEGORY LABELS & INLINE SVG ICONS
+         ====================================================================== */
+      const CAT_META = {
+        flight: {
+          label: "Penerbangan / Transport",
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>'
+        },
+        immig: {
+          label: "Imigrasi / Dokumen",
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><line x1="8" y1="16" x2="16" y2="16"/></svg>'
+        },
+        ibadah: {
+          label: "Ibadah",
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+        },
+        makan: {
+          label: "Makan",
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>'
+        },
+        wisata: {
+          label: "Wisata / Belanja",
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>'
+        },
+        edukasi: {
+          label: "Edukasi / IAICP",
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>'
+        },
+        hotel: {
+          label: "Hotel / Istirahat",
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>'
+        },
+        wajib: {
+          label: "Catatan Wajib",
+          icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
+        }
+      };
+
+      /* ======================================================================
+         INTERACTIVE CHECKLIST ITEMS (PRE-DEPARTURE)
+         ====================================================================== */
+      const CHECKLIST_ITEMS = [
+        {
+          id: "chk-paspor",
+          title: "Paspor Aktif (Masa Berlaku Minimal 6 Bulan)",
+          desc: "Pastikan paspor asli seluruh peserta sudah siap dan diperiksa sebelum menuju bandara."
+        },
+        {
+          id: "chk-mdac",
+          title: "Mengisi MDAC (Malaysia Digital Arrival Card) Online",
+          desc: "Wajib dilengkapi secara daring sebelum keberangkatan menuju Senai Johor Bahru."
+        },
+        {
+          id: "chk-tumbler",
+          title: "Tumbler Wajib & Snack Pribadi (Hari 2 — Singapura)",
+          desc: "Peserta wajib membawa tumbler minum dan snack sendiri-sendiri untuk eksplorasi Singapura & Sentosa."
+        },
+        {
+          id: "chk-thim",
+          title: "Persiapan Mengisi THIM (Malam Hari 3)",
+          desc: "Diisi pada malam Hari ke-3 sebagai syarat imigrasi masuk Thailand menuju Hat Yai."
+        },
+        {
+          id: "chk-beacukai",
+          title: "Persiapan Barcode Bea Cukai Kepulangan (e-CD)",
+          desc: "Siapkan Barcode deklarasi Bea Cukai untuk diperlihatkan kepada petugas saat tiba di NYIA Yogyakarta."
+        }
+      ];
+
+      /* ======================================================================
+         11 COMPLETE PAGES DATA (NO "BAB" LABELS)
+         ====================================================================== */
+      const PAGES = [
+        {
+          id: "ringkasan",
+          navTitle: "Ringkasan Perjalanan",
+          pillLabel: "Ringkasan",
+          shortPos: "Ringkasan",
+          navMeta: "24–31 Mei 2027 · 45 Peserta",
+          flag: "🌍",
+          theme: "navy",
+          title: "Draft of Itinerary IAICP ke-6",
+          subtitle: "Perjalanan Internasional 3 Negara: Malaysia · Singapura · Thailand (24 – 31 Mei 2027)",
+          badges: ["🇲🇾 Malaysia", "🇸🇬 Singapura", "🇹🇭 Thailand", "🇮🇩 Indonesia"],
+          meta: ["8 Hari 7 Malam", "44 + 1 (45 Peserta)", "AA AK 392 & AA AK 348"],
+          type: "summary"
+        },
+        {
+          id: "pre-departure",
+          navTitle: "Pre-Departure",
+          pillLabel: "Persiapan",
+          shortPos: "Pre-Departure",
+          navMeta: "MDAC & Juanda Terminal 2",
+          flag: "🇮🇩",
+          theme: "navy",
+          title: "Pre-Departure & Checklist Persiapan",
+          subtitle: "Persiapan dokumen wajib, keberangkatan menuju Bandara Juanda Sidoarjo Terminal 2, dan daftar cek interaktif peserta.",
+          badges: ["🇮🇩 Persiapan Keberangkatan"],
+          meta: ["Juanda Terminal 2", "Wajib MDAC Online"],
+          type: "checklist"
+        },
+        {
+          id: "hari-1",
+          navTitle: "Hari 1 · Johor Bahru",
+          pillLabel: "H1",
+          shortPos: "Hari 1",
+          navMeta: "Senin, 24 Mei 2027",
+          flag: "🇲🇾",
+          theme: "malaysia",
+          title: "Hari 1 · Surabaya – Johor Bahru",
+          subtitle: "Senin, 24 Mei 2027 — Penerbangan dari Bandara Juanda menuju Senai Johor Bahru, JPO & Pasar Karat.",
+          badges: ["🇮🇩 Indonesia", "🇲🇾 Malaysia"],
+          meta: ["Senin, 24 Mei 2027", "AirAsia AA AK 392", "Hotel: Good Hope Hotel"],
+          type: "day",
+          activities: [
+            { time: "09.00 AM", title: "Check in (Transport: AA AK 392)", note: "Check-in rombongan di Bandara Juanda Sidoarjo Terminal 2.", cat: "flight" },
+            { time: "", title: "Distribusi Lunch Box", note: "Pembagian lunch box untuk seluruh peserta sebelum boarding.", cat: "makan" },
+            { time: "", title: "Immigration Process / Pass Immigration", note: "Pemeriksaan paspor dan imigrasi keberangkatan internasional.", cat: "immig" },
+            { time: "11.55 AM", title: "Head for Senai Johor Bahru Airport", note: "Penerbangan menuju Bandara Internasional Senai, Johor Bahru.", cat: "flight" },
+            { time: "", title: "Jamak Taqdim Qoshor di Pesawat", note: "Pelaksanaan shalat Jamak Taqdim Qoshor selama penerbangan.", cat: "ibadah" },
+            { time: "15.10 PM", title: "Arrival at Senai JB Airport", note: "Tiba di Bandara Internasional Senai, Johor Bahru.", cat: "flight" },
+            { time: "", title: "Immigration Process", note: "Pemeriksaan imigrasi masuk Malaysia (pastikan MDAC sudah diisi).", cat: "immig" },
+            { time: "", title: "Baggage Claim", note: "Pengambilan bagasi rombongan.", cat: "flight" },
+            { time: "16.30 PM", title: "Exit from Airport", note: "Keluar dari area bandara menuju bus rombongan.", cat: "flight" },
+            { time: "", title: "Head for Johor Premium Outlet (JPO)", note: "Kunjungan wisata belanja di Johor Premium Outlet.", cat: "wisata" },
+            { time: "", title: "Pasar Karat", note: "Kunjungan wisata malam ke Pasar Karat Johor Bahru.", cat: "wisata", optional: true },
+            { time: "", title: "Dinner", note: "Makan malam bersama rombongan.", cat: "makan" },
+            { time: "", title: "Rest — Good Hope Hotel", note: "Check-in dan istirahat di Good Hope Hotel.", cat: "hotel" }
+          ]
+        },
+        {
+          id: "hari-2",
+          navTitle: "Hari 2 · Singapura",
+          pillLabel: "H2",
+          shortPos: "Hari 2",
+          navMeta: "Selasa, 25 Mei 2027",
+          flag: "🇸🇬",
+          theme: "singapore",
+          title: "Hari 2 · Full Day Singapura",
+          subtitle: "Selasa, 25 Mei 2027 — Jewel Changi, Merlion, Gardens by the Bay, Masjid Sultan, Bugis Market & Wings of Time.",
+          badges: ["🇲🇾 Malaysia", "🇸🇬 Singapura"],
+          meta: ["Selasa, 25 Mei 2027", "Rute: Johor → Singapura → Johor", "Hotel: Good Hope Hotel"],
+          callout: {
+            tone: "warning",
+            title: "CATATAN WAJIB HARI 2 (SINGAPURA)",
+            desc: "Bawa snack sendiri-sendiri, wajib bawa tumbler! Saat sore di Pulau Sentosa, siapkan snack delivery dari sekolah/masing-masing."
+          },
+          type: "day",
+          activities: [
+            { time: "", title: "Breakfast", note: "Sarapan pagi di hotel sebelum perjalanan ke Singapura.", cat: "makan" },
+            { time: "", title: "Heading for Singapore", note: "CATATAN WAJIB: Bawa snack sendiri-sendiri, wajib bawa tumbler.", cat: "wajib", highlight: true },
+            { time: "", title: "Immigration Process / Pass Immigration", note: "Proses imigrasi perbatasan Malaysia – Singapura.", cat: "immig" },
+            { time: "", title: "Arrival in Singapore", note: "Tiba di wilayah Singapura.", cat: "flight" },
+            { time: "", title: "Move to Terminal 1 & Enjoying Jewel at Terminal 1", note: "Menuju Changi Terminal 1 dan menikmati Jewel Changi.", cat: "wisata" },
+            { time: "", title: "Lunch", note: "Makan siang bersama rombongan.", cat: "makan" },
+            { time: "", title: "Merlion", note: "Kunjungan wisata dan foto bersama di Merlion Park.", cat: "wisata" },
+            { time: "", title: "Gardens by the Bay", note: "Eksplorasi kawasan ikonik Gardens by the Bay.", cat: "wisata" },
+            { time: "", title: "Jamak Taqdim Qoshor at Mesjid Sulthan", note: "Pelaksanaan shalat Jamak Taqdim Qoshor di Masjid Sultan.", cat: "ibadah" },
+            { time: "", title: "Bugis Market", note: "Belanja oleh-oleh dan suvenir di Bugis Market.", cat: "wisata" },
+            { time: "", title: "Pulau Sentosa", note: "CATATAN: Snack delivery dari sekolah/masing-masing.", cat: "wisata", highlight: true },
+            { time: "", title: "Nonton Wings of Time", note: "Menyaksikan pertunjukan malam spektakuler Wings of Time.", cat: "wisata" },
+            { time: "", title: "Immigration Process", note: "Proses imigrasi keluar Singapura menuju Johor Bahru.", cat: "immig" },
+            { time: "", title: "Arrival in Johor", note: "Tiba kembali di Johor Bahru, Malaysia.", cat: "flight" },
+            { time: "", title: "Dinner in Johor after Immigration (Sayam Resto)", note: "Makan malam bersama di Sayam Resto.", cat: "makan" },
+            { time: "", title: "Rest — Good Hope Hotel", note: "Istirahat di Good Hope Hotel.", cat: "hotel" }
+          ]
+        },
+        {
+          id: "hari-3",
+          navTitle: "Hari 3 · Genting / Perak",
+          pillLabel: "H3",
+          shortPos: "Hari 3",
+          navMeta: "Rabu, 26 Mei 2027",
+          flag: "🇲🇾",
+          theme: "malaysia",
+          title: "Hari 3 · Johor – Genting / Perak",
+          subtitle: "Rabu, 26 Mei 2027 — Kunjungan Edukasi (Opsi), Genting Highland by Gondola, dan pengisian THIM.",
+          badges: ["🇲🇾 Malaysia"],
+          meta: ["Rabu, 26 Mei 2027", "Gondola Genting Highland", "Hotel: Near Genting / Perak"],
+          callout: {
+            tone: "danger",
+            title: "CATATAN WAJIB MALAM HARI 3: MENGISI THIM",
+            desc: "Seluruh peserta wajib mengisi THIM pada malam Hari ke-3 sebagai syarat persiapan imigrasi memasuki Thailand (Hat Yai) esok hari."
+          },
+          type: "day",
+          activities: [
+            { time: "", title: "Breakfast & Check Out", note: "Sarapan pagi dan check-out dari Good Hope Hotel.", cat: "makan" },
+            {
+              time: "",
+              title: "Visiting SK Tengku Mariam Batu Pahat ATAU Workshop STEM di MySTEM Institute Selangor",
+              note: "Agenda kunjungan edukasi bersifat opsi (dipilih salah satu sesuai konfirmasi akhir).",
+              cat: "edukasi",
+              optionBox: true,
+              optional: true
+            },
+            { time: "", title: "Lunch", note: "Makan siang bersama rombongan.", cat: "makan" },
+            { time: "", title: "Head for Genting Highland (by Gondola)", note: "Menuju kawasan wisata Genting Highland menggunakan Gondola.", cat: "wisata" },
+            { time: "", title: "Dinner", note: "Makan malam bersama.", cat: "makan" },
+            { time: "", title: "Rest — Hotel near Genting atau di Perak", note: "Check-in dan istirahat di hotel sekitar Genting atau wilayah Perak.", cat: "hotel" },
+            { time: "", title: "CATATAN WAJIB: Mengisi THIM", note: "Persiapan dokumen imigrasi Thailand untuk perjalanan menuju Hat Yai.", cat: "wajib", highlight: true }
+          ]
+        },
+        {
+          id: "hari-4",
+          navTitle: "Hari 4 · Menuju Hat Yai",
+          pillLabel: "H4",
+          shortPos: "Hari 4",
+          navMeta: "Kamis, 27 Mei 2027",
+          flag: "🇹🇭",
+          theme: "thailand",
+          title: "Hari 4 · Menuju & Explore Hat Yai",
+          subtitle: "Kamis, 27 Mei 2027 — Perjalanan lintas negara dari Malaysia menuju Hat Yai, Thailand.",
+          badges: ["🇲🇾 Malaysia", "🇹🇭 Thailand"],
+          meta: ["Kamis, 27 Mei 2027", "Rute: Malaysia → Thailand", "Hotel: Hotel in Hat Yai"],
+          type: "day",
+          activities: [
+            { time: "", title: "Breakfast", note: "Sarapan pagi dan persiapan perjalanan menuju Thailand.", cat: "makan" },
+            { time: "", title: "Head for Hat Yai", note: "Perjalanan darat dan proses imigrasi perbatasan menuju Hat Yai.", cat: "flight" },
+            { time: "", title: "Explore Hat Yai", note: "Eksplorasi destinasi kota dan budaya Hat Yai (sesi 1).", cat: "wisata" },
+            { time: "", title: "Lunch", note: "Makan siang bersama di Hat Yai.", cat: "makan" },
+            { time: "", title: "Explore Hat Yai", note: "Melanjutkan eksplorasi wisata dan belanja di Hat Yai (sesi 2).", cat: "wisata" },
+            { time: "", title: "Dinner", note: "Makan malam bersama rombongan.", cat: "makan" },
+            { time: "", title: "Rest — Hotel in Hat Yai", note: "Check-in dan beristirahat di hotel di Hat Yai.", cat: "hotel" }
+          ]
+        },
+        {
+          id: "hari-5",
+          navTitle: "Hari 5 · Hat Yai",
+          pillLabel: "H5",
+          shortPos: "Hari 5",
+          navMeta: "Jumat, 28 Mei 2027",
+          flag: "🇹🇭",
+          theme: "thailand",
+          title: "Hari 5 · Kunjungan Sekolah Hat Yai",
+          subtitle: "Jumat, 28 Mei 2027 — Kunjungan sekolah mitra di Hat Yai, sekolah perbatasan (opsional), dan eksplorasi kota.",
+          badges: ["🇹🇭 Thailand"],
+          meta: ["Jumat, 28 Mei 2027", "Lokasi: Hat Yai, Thailand", "Hotel: Hotel in Hat Yai"],
+          type: "day",
+          activities: [
+            { time: "", title: "Breakfast", note: "Sarapan pagi di hotel.", cat: "makan" },
+            { time: "", title: "Visiting a School in Hat Yai", note: "Kunjungan edukasi ke sekolah mitra di Hat Yai.", cat: "edukasi" },
+            { time: "", title: "Lunch", note: "Makan siang bersama rombongan.", cat: "makan" },
+            { time: "", title: "Visiting a School at the Border", note: "Kunjungan tambahan ke sekolah di area perbatasan.", cat: "edukasi", optional: true },
+            { time: "", title: "Explore Hat Yai", note: "Eksplorasi lanjutan di kota Hat Yai.", cat: "wisata" },
+            { time: "", title: "Dinner", note: "Makan malam bersama.", cat: "makan" },
+            { time: "", title: "Rest — Hotel", note: "Kembali beristirahat di hotel.", cat: "hotel" }
+          ]
+        },
+        {
+          id: "hari-6",
+          navTitle: "Hari 6 · Kedah · IAICP",
+          pillLabel: "H6",
+          shortPos: "Hari 6",
+          navMeta: "Sabtu, 29 Mei 2027",
+          flag: "🇲🇾",
+          theme: "malaysia",
+          title: "Hari 6 · Hat Yai – Kedah · IAICP 6th",
+          subtitle: "Sabtu, 29 Mei 2027 — Perjalanan menuju Kedah, Registrasi, Pembukaan, dan Program IAICP ke-6.",
+          badges: ["🇹🇭 Thailand", "🇲🇾 Malaysia"],
+          meta: ["Sabtu, 29 Mei 2027", "Rute: Hat Yai → Kedah", "Hotel: Hotel di Kedah"],
+          type: "day",
+          activities: [
+            { time: "", title: "Breakfast", note: "Sarapan pagi dan check-out dari hotel di Hat Yai.", cat: "makan" },
+            { time: "", title: "Head for Kedah", note: "Perjalanan darat kembali ke Malaysia menuju Kedah.", cat: "flight" },
+            { time: "", title: "Lunch", note: "Makan siang bersama.", cat: "makan" },
+            { time: "", title: "Registration of IAICP 6th", note: "Registrasi resmi peserta program IAICP ke-6.", cat: "edukasi" },
+            { time: "", title: "Opening IAICP ke-6", note: "Upacara pembukaan resmi IAICP ke-6.", cat: "edukasi" },
+            { time: "", title: "IAICP Program", note: "Pelaksanaan sesi kegiatan utama IAICP ke-6.", cat: "edukasi" },
+            { time: "", title: "Dinner — Hotel", note: "Makan malam bersama di hotel.", cat: "makan" },
+            { time: "", title: "Rest", note: "Beristirahat di hotel di Kedah.", cat: "hotel" }
+          ]
+        },
+        {
+          id: "hari-7",
+          navTitle: "Hari 7 · Kuala Lumpur",
+          pillLabel: "H7",
+          shortPos: "Hari 7",
+          navMeta: "Minggu, 30 Mei 2027",
+          flag: "🇲🇾",
+          theme: "malaysia",
+          title: "Hari 7 · Kedah – Kuala Lumpur",
+          subtitle: "Minggu, 30 Mei 2027 — Program & Penutupan IAICP ke-6, perjalanan ke KL, serta Twin Tower (Petronas).",
+          badges: ["🇲🇾 Malaysia"],
+          meta: ["Minggu, 30 Mei 2027", "Rute: Kedah → Kuala Lumpur", "Hotel: Lazdana Hotel KL"],
+          type: "day",
+          activities: [
+            { time: "", title: "Breakfast", note: "Sarapan pagi di hotel.", cat: "makan" },
+            { time: "", title: "IAICP 6th Program", note: "Melanjutkan rangkaian sesi program IAICP ke-6.", cat: "edukasi" },
+            { time: "", title: "Lunch", note: "Makan siang bersama.", cat: "makan" },
+            { time: "", title: "IAICP Program Closing", note: "Acara penutupan resmi program IAICP ke-6.", cat: "edukasi" },
+            { time: "", title: "Head for KL", note: "Perjalanan darat menuju Kuala Lumpur.", cat: "flight" },
+            { time: "", title: "Dinner", note: "Makan malam bersama di Kuala Lumpur.", cat: "makan" },
+            { time: "", title: "Twin Tower (Petronas)", note: "Kunjungan malam dan foto bersama di Menara Kembar Petronas.", cat: "wisata" },
+            { time: "", title: "Check in Hotel & Rest — Lazdana Hotel KL", note: "Check-in dan istirahat di Lazdana Hotel Kuala Lumpur.", cat: "hotel" }
+          ]
+        },
+        {
+          id: "hari-8",
+          navTitle: "Hari 8 · Kepulangan",
+          pillLabel: "H8",
+          shortPos: "Hari 8",
+          navMeta: "Senin, 31 Mei 2027",
+          flag: "🇮🇩",
+          theme: "malaysia",
+          title: "Hari 8 · Kuala Lumpur – Yogyakarta",
+          subtitle: "Senin, 31 Mei 2027 — Belanja di Sungei Wang & penerbangan pulang dari KLIA 2 menuju NYIA Yogyakarta.",
+          badges: ["🇲🇾 Malaysia", "🇮🇩 Indonesia"],
+          meta: ["Senin, 31 Mei 2027", "AirAsia AA AK 348", "Tujuan: NYIA Yogyakarta"],
+          callout: {
+            tone: "info",
+            title: "CATATAN WAJIB KEDATANGAN NYIA",
+            desc: "Pastikan seluruh peserta sudah menyiapkan Barcode deklarasi Bea Cukai (e-CD) untuk diperlihatkan kepada petugas Bea Cukai sebelum keluar bandara."
+          },
+          type: "day",
+          activities: [
+            { time: "", title: "Breakfast", note: "Sarapan pagi dan check-out dari Lazdana Hotel KL.", cat: "makan" },
+            { time: "", title: "Sungei Wang", note: "Belanja oleh-oleh di Sungei Wang Plaza, Kuala Lumpur.", cat: "wisata" },
+            { time: "", title: "Lunch", note: "Makan siang bersama sebelum menuju bandara.", cat: "makan" },
+            { time: "", title: "Head for KLIA 2 (Transport: AA AK 348)", note: "Menuju Kuala Lumpur International Airport Terminal 2.", cat: "flight" },
+            { time: "12.30 PM", title: "Check in", note: "Proses check-in penerbangan kepulangan AirAsia AA AK 348.", cat: "flight" },
+            { time: "", title: "Immigration Process", note: "Pemeriksaan imigrasi keberangkatan di KLIA 2.", cat: "immig" },
+            { time: "15.25 PM", title: "Head for NYIA Yogyakarta", note: "Penerbangan menuju Bandara Internasional Yogyakarta (NYIA).", cat: "flight" },
+            { time: "17.05 PM", title: "Arrival in NYIA Yogyakarta", note: "Tiba di Bandara Internasional Yogyakarta (NYIA).", cat: "flight" },
+            { time: "", title: "Immigration Process & Baggage Claim", note: "Proses imigrasi kedatangan Indonesia dan pengambilan bagasi.", cat: "immig" },
+            { time: "", title: "CATATAN WAJIB: Memperlihatkan Barcode ke Petugas Bea Cukai", note: "Tunjukkan Barcode deklarasi Bea Cukai kepada petugas.", cat: "wajib", highlight: true },
+            { time: "18.00 PM", title: "Exit from Airport", note: "Keluar dari area bandara NYIA. Perjalanan IAICP ke-6 selesai.", cat: "flight" }
+          ]
+        },
+        {
+          id: "info-disclaimer",
+          navTitle: "Info & Disclaimer",
+          pillLabel: "Info",
+          shortPos: "Info",
+          navMeta: "Penerbangan, Hotel & Ketentuan",
+          flag: "📋",
+          theme: "info",
+          title: "Info Akomodasi, Penerbangan & Disclaimer",
+          subtitle: "Ringkasan jadwal penerbangan resmi, daftar hotel per malam, pengingat dokumen, dan ketentuan perubahan jadwal.",
+          badges: ["✈️ Penerbangan", "🏨 Akomodasi", "⚠️ Disclaimer"],
+          meta: ["AA AK 392 & AA AK 348", "Subject to Change"],
+          type: "info"
+        }
+      ];
+
+      /* ======================================================================
+         STATE & SAFE LOCALSTORAGE (Safari Private Browsing Safe)
+         ====================================================================== */
+      const STORAGE_KEY = "iaicp6_checklist_v2";
+      const state = {
+        activeIndex: 0,
+        viewAll: false,
+        checklist: {}
+      };
+
+      function loadChecklist() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) state.checklist = JSON.parse(raw) || {};
+        } catch (e) {
+          state.checklist = {};
+        }
+      }
+
+      function saveChecklist() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checklist));
+        } catch (e) {
+          // Safe fallback for Safari Private Browsing
+        }
+      }
+
+      function esc(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* ======================================================================
+         RENDERERS
+         ====================================================================== */
+      function renderHero(page) {
+        const badgesHtml = (page.badges || []).map(function (b) {
+          return '<span class="glass-pill">' + esc(b) + "</span>";
+        }).join("");
+
+        const metaHtml = (page.meta || []).map(function (m) {
+          return '<span class="hero-meta-chip">' + esc(m) + "</span>";
+        }).join("");
+
+        return (
+          '<div class="page-hero">' +
+            '<div class="hero-inner">' +
+              '<div class="hero-badges">' + badgesHtml + "</div>" +
+              '<h2 class="hero-title">' + esc(page.title) + "</h2>" +
+              '<p class="hero-subtitle">' + esc(page.subtitle) + "</p>" +
+              (metaHtml ? '<div class="hero-meta-grid">' + metaHtml + "</div>" : "") +
+            "</div>" +
+          "</div>"
+        );
+      }
+
+      function renderSummaryBody() {
+        const dayPages = PAGES.filter(function (p) { return p.type === "day"; });
+        const dayCardsHtml = dayPages.map(function (dp) {
+          const idx = PAGES.findIndex(function (x) { return x.id === dp.id; });
+          return (
+            '<button type="button" class="day-jump-card" data-jump-idx="' + idx + '">' +
+              '<div class="djc-top">' +
+                '<span class="djc-badge">' + dp.flag + " " + esc(dp.shortPos) + "</span>" +
+                '<span class="djc-date">' + esc(dp.navMeta) + "</span>" +
+              "</div>" +
+              '<div class="djc-title">' + esc(dp.title) + "</div>" +
+              '<div class="djc-sub">' + esc(dp.meta ? dp.meta[dp.meta.length - 1] : "") + "</div>" +
+            "</button>"
+          );
+        }).join("");
+
+        return (
+          '<div class="stats-grid">' +
+            '<div class="stat-card"><div class="stat-num">8</div><div class="stat-label">Hari Perjalanan</div></div>' +
+            '<div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Negara Tujuan</div></div>' +
+            '<div class="stat-card"><div class="stat-num">45</div><div class="stat-label">Peserta (44+1)</div></div>' +
+            '<div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Penerbangan</div></div>' +
+          "</div>" +
+
+          '<h3 class="section-heading">🗺️ Peta Rute Perjalanan</h3>' +
+          '<div class="route-chain">' +
+            '<span class="route-stop">🇮🇩 Surabaya</span><span class="route-arrow">→</span>' +
+            '<span class="route-stop">🇲🇾 Johor Bahru</span><span class="route-arrow">→</span>' +
+            '<span class="route-stop">🇸🇬 Singapura</span><span class="route-arrow">→</span>' +
+            '<span class="route-stop">🇲🇾 Genting/Perak</span><span class="route-arrow">→</span>' +
+            '<span class="route-stop">🇹🇭 Hat Yai</span><span class="route-arrow">→</span>' +
+            '<span class="route-stop">🇲🇾 Kedah (IAICP)</span><span class="route-arrow">→</span>' +
+            '<span class="route-stop">🇲🇾 Kuala Lumpur</span><span class="route-arrow">→</span>' +
+            '<span class="route-stop">🇮🇩 Yogyakarta</span>' +
+          "</div>" +
+
+          '<h3 class="section-heading">⚠️ 4 Pengingat Wajib Peserta</h3>' +
+          '<div class="reminders-grid">' +
+            '<div class="reminder-pill-card"><strong>1. MDAC Online (Pre-Departure)</strong><span>Wajib diisi seluruh peserta sebelum terbang ke Malaysia.</span></div>' +
+            '<div class="reminder-pill-card"><strong>2. Tumbler &amp; Snack (Hari 2)</strong><span>Wajib bawa tumbler &amp; snack sendiri saat eksplorasi Singapura.</span></div>' +
+            '<div class="reminder-pill-card"><strong>3. Mengisi THIM (Malam Hari 3)</strong><span>Syarat imigrasi Thailand sebelum menuju Hat Yai di Hari 4.</span></div>' +
+            '<div class="reminder-pill-card"><strong>4. Barcode Bea Cukai (Hari 8)</strong><span>Diperlihatkan kepada petugas saat kedatangan di NYIA Yogyakarta.</span></div>' +
+          "</div>" +
+
+          '<h3 class="section-heading">✈️ Ringkasan Penerbangan</h3>' +
+          '<div class="data-table-wrap">' +
+            '<table class="data-table">' +
+              "<thead><tr><th>Segmen</th><th>Maskapai</th><th>Rute</th><th>Waktu</th></tr></thead>" +
+              "<tbody>" +
+                "<tr><td><strong>Berangkat</strong><br>24 Mei 2027</td><td>AirAsia <strong>AA AK 392</strong></td><td>Juanda T2 (SUB) &rarr; Senai JB (JHB)</td><td>Check-in 09.00 · Terbang 11.55 · Tiba 15.10</td></tr>" +
+                "<tr><td><strong>Pulang</strong><br>31 Mei 2027</td><td>AirAsia <strong>AA AK 348</strong></td><td>KLIA 2 (KUL) &rarr; NYIA Yogyakarta (YIA)</td><td>Check-in 12.30 · Terbang 15.25 · Tiba 17.05</td></tr>" +
+              "</tbody>" +
+            "</table>" +
+          "</div>" +
+
+          '<h3 class="section-heading">📅 Pilih Jadwal Harian</h3>' +
+          '<div class="day-cards-grid">' + dayCardsHtml + "</div>"
+        );
+      }
+
+      function renderChecklistBody() {
+        const total = CHECKLIST_ITEMS.length;
+        let done = 0;
+        CHECKLIST_ITEMS.forEach(function (item) {
+          if (state.checklist[item.id]) done++;
+        });
+        const pct = Math.round((done / total) * 100);
+
+        const itemsHtml = CHECKLIST_ITEMS.map(function (item) {
+          const checked = !!state.checklist[item.id];
+          return (
+            '<label class="check-card ' + (checked ? "is-checked" : "") + '">' +
+              '<input type="checkbox" data-check-id="' + item.id + '" ' + (checked ? "checked" : "") + " />" +
+              "<div>" +
+                '<div class="check-title">' + esc(item.title) + "</div>" +
+                '<p class="check-desc">' + esc(item.desc) + "</p>" +
+              "</div>" +
+            "</label>"
+          );
+        }).join("");
+
+        return (
+          '<div class="callout info">' +
+            "<div>" +
+              '<div class="callout-title">Agenda Pre-Departure</div>' +
+              '<p class="callout-desc">&bull; <strong>Mengisi MDAC</strong> secara online sebelum keberangkatan.<br>&bull; <strong>Heading for Juanda Sidoarjo Terminal 2</strong> (Keberangkatan Internasional) tepat waktu.</p>' +
+            "</div>" +
+          "</div>" +
+          '<h3 class="section-heading">✅ Checklist Persiapan Interaktif</h3>' +
+          '<div class="checklist-progress">' +
+            '<div><strong>Kesiapan: ' + done + " / " + total + " Item</strong> (" + pct + "%)</div>" +
+            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+          "</div>" +
+          '<div class="checklist-items">' + itemsHtml + "</div>"
+        );
+      }
+
+      function renderDayBody(page) {
+        let calloutHtml = "";
+        if (page.callout) {
+          calloutHtml =
+            '<div class="callout ' + page.callout.tone + '">' +
+              "<div>" +
+                '<div class="callout-title">' + esc(page.callout.title) + "</div>" +
+                '<p class="callout-desc">' + esc(page.callout.desc) + "</p>" +
+              "</div>" +
+            "</div>";
+        }
+
+        const tlItems = (page.activities || []).map(function (act) {
+          const meta = CAT_META[act.cat] || { label: act.cat, icon: "" };
+          const extraCls =
+            (act.highlight ? " is-highlight" : "") +
+            (act.optionBox ? " is-option-box" : "");
+
+          return (
+            '<li class="tl-item cat-' + act.cat + extraCls + '">' +
+              '<span class="tl-dot" aria-hidden="true"></span>' +
+              '<div class="tl-card">' +
+                '<div class="tl-top">' +
+                  (act.time ? '<span class="tl-time">' + esc(act.time) + "</span>" : "") +
+                  '<span class="cat-badge ' + act.cat + '">' + meta.icon + esc(meta.label) + "</span>" +
+                  (act.optional ? '<span class="opt-pill">Optional / Opsi</span>' : "") +
+                "</div>" +
+                '<div class="tl-title">' + esc(act.title) + "</div>" +
+                (act.note ? '<p class="tl-note">' + esc(act.note) + "</p>" : "") +
+              "</div>" +
+            "</li>"
+          );
+        }).join("");
+
+        return calloutHtml + '<ul class="timeline">' + tlItems + "</ul>";
+      }
+
+      function renderInfoBody() {
+        return (
+          '<h3 class="section-heading">✈️ Tabel Ringkasan Penerbangan</h3>' +
+          '<div class="data-table-wrap">' +
+            '<table class="data-table">' +
+              "<thead><tr><th>Segmen</th><th>Maskapai &amp; Kode</th><th>Rute</th><th>Jadwal Utama</th></tr></thead>" +
+              "<tbody>" +
+                "<tr><td><strong>Berangkat</strong><br>Senin, 24 Mei 2027</td><td>AirAsia <strong>AA AK 392</strong></td><td>Juanda Terminal 2 (SUB) &rarr; Senai JB (JHB)</td><td>Check-in 09.00 AM · Berangkat 11.55 AM · Tiba 15.10 PM</td></tr>" +
+                "<tr><td><strong>Pulang</strong><br>Senin, 31 Mei 2027</td><td>AirAsia <strong>AA AK 348</strong></td><td>KLIA 2 (KUL) &rarr; NYIA Yogyakarta (YIA)</td><td>Check-in 12.30 PM · Berangkat 15.25 PM · Tiba 17.05 PM</td></tr>" +
+              "</tbody>" +
+            "</table>" +
+          "</div>" +
+
+          '<h3 class="section-heading">🏨 Daftar Akomodasi per Malam</h3>' +
+          '<div class="data-table-wrap">' +
+            '<table class="data-table">' +
+              "<thead><tr><th>Malam</th><th>Hotel / Restoran</th><th>Lokasi &amp; Keterangan</th></tr></thead>" +
+              "<tbody>" +
+                "<tr><td>Hari 1 &amp; Hari 2</td><td><strong>Good Hope Hotel</strong></td><td>Johor Bahru, Malaysia (2 Malam) · Dinner Hari 2 di <strong>Sayam Resto</strong></td></tr>" +
+                "<tr><td>Hari 3</td><td><strong>Hotel near Genting atau di Perak</strong></td><td>Malaysia (Menyesuaikan rute kunjungan edukasi)</td></tr>" +
+                "<tr><td>Hari 4 &amp; Hari 5</td><td><strong>Hotel in Hat Yai</strong></td><td>Hat Yai, Thailand (2 Malam)</td></tr>" +
+                "<tr><td>Hari 6</td><td><strong>Hotel di Kedah</strong></td><td>Kedah, Malaysia (Area pelaksanaan IAICP ke-6)</td></tr>" +
+                "<tr><td>Hari 7</td><td><strong>Lazdana Hotel KL</strong></td><td>Kuala Lumpur, Malaysia (1 Malam sebelum kepulangan)</td></tr>" +
+              "</tbody>" +
+            "</table>" +
+          "</div>" +
+
+          '<h3 class="section-heading">📌 Pengingat Dokumen &amp; Logistik</h3>' +
+          '<div class="callout warning">' +
+            "<div>" +
+              '<div class="callout-title">Checklist Penting Lintas 3 Negara</div>' +
+              '<p class="callout-desc">' +
+                "&bull; <strong>Pre-Departure:</strong> Mengisi MDAC online sebelum berangkat.<br>" +
+                "&bull; <strong>Hari 2 (Singapura):</strong> Wajib bawa tumbler &amp; snack sendiri; snack delivery di Sentosa.<br>" +
+                "&bull; <strong>Malam Hari 3:</strong> Wajib mengisi THIM untuk masuk Thailand.<br>" +
+                "&bull; <strong>Hari 8 (NYIA):</strong> Siapkan Barcode Bea Cukai untuk petugas.<br>" +
+                "&bull; <strong>Agenda Opsional:</strong> Pasar Karat (H1), Opsi SK Tengku Mariam Batu Pahat / MySTEM Institute Selangor (H3), Sekolah Perbatasan (H5)." +
+              "</p>" +
+            "</div>" +
+          "</div>" +
+
+          '<div class="disclaimer-box">' +
+            '<div class="disclaimer-badge">DISCLAIMER ON — SUBJECT TO CHANGE</div>' +
+            "<p>Seluruh jadwal perjalanan, destinasi wisata, akomodasi, serta opsi kunjungan pada Draft Itinerary IAICP ke-6 ini bersifat dinamis dan dapat berubah sewaktu-waktu menyesuaikan kondisi lapangan, operasional maskapai, cuaca, maupun kebijakan instansi terkait.</p>" +
+            "<p>Periode perjalanan: Senin, 24 Mei 2027 s.d. Senin, 31 Mei 2027 (Estimasi 44 + 1 = 45 peserta).</p>" +
+          "</div>"
+        );
+      }
+
+      function buildPageCard(page) {
+        let bodyHtml = "";
+        if (page.type === "summary") bodyHtml = renderSummaryBody();
+        else if (page.type === "checklist") bodyHtml = renderChecklistBody();
+        else if (page.type === "day") bodyHtml = renderDayBody(page);
+        else if (page.type === "info") bodyHtml = renderInfoBody();
+
+        return (
+          '<article class="page-card" id="' + page.id + '">' +
+            renderHero(page) +
+            '<div class="page-body">' + bodyHtml + "</div>" +
+          "</article>"
+        );
+      }
+
+      /* ======================================================================
+         UI SYNC: THEME, SIDEBAR, QUICK PILLS, MAIN CONTENT, PAGERS
+         ====================================================================== */
+      function renderSidebarAndPills() {
+        const navList = document.getElementById("sidebarNavList");
+        navList.innerHTML = PAGES.map(function (p, idx) {
+          const active = !state.viewAll && idx === state.activeIndex;
+          return (
+            "<li>" +
+              '<button type="button" class="nav-btn ' + (active ? "is-active" : "") + '" data-nav-idx="' + idx + '">' +
+                '<span class="nav-flag" aria-hidden="true">' + p.flag + "</span>" +
+                '<div class="nav-info">' +
+                  '<div class="nav-title">' + esc(p.navTitle) + "</div>" +
+                  '<div class="nav-meta">' + esc(p.navMeta) + "</div>" +
+                "</div>" +
+              "</button>" +
+            "</li>"
+          );
+        }).join("");
+
+        const pillBar = document.getElementById("quickPillBar");
+        pillBar.innerHTML = PAGES.map(function (p, idx) {
+          const active = !state.viewAll && idx === state.activeIndex;
+          return (
+            '<button type="button" class="quick-pill ' + (active ? "is-active" : "") + '" data-pill-idx="' + idx + '">' +
+              esc(p.pillLabel) +
+            "</button>"
+          );
+        }).join("");
+
+        // Auto-scroll active pill into view on mobile
+        const activePill = pillBar.querySelector(".quick-pill.is-active");
+        if (activePill && typeof activePill.scrollIntoView === "function") {
+          activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      }
+
+      function renderApp() {
+        const currentPage = PAGES[state.activeIndex];
+        document.body.setAttribute("data-theme", state.viewAll ? "navy" : currentPage.theme);
+
+        const container = document.getElementById("pageContent");
+        const breadcrumb = document.getElementById("breadcrumbText");
+        const mobileHeaderSub = document.getElementById("mobileHeaderSub");
+        const desktopPager = document.getElementById("desktopPager");
+        const mobileBottomBar = document.getElementById("mobileBottomBar");
+        const toggleBtn = document.getElementById("toggleViewModeBtn");
+        const toggleText = document.getElementById("toggleViewModeText");
+
+        if (state.viewAll) {
+          container.innerHTML = PAGES.map(buildPageCard).join("");
+          breadcrumb.innerHTML = "IAICP ke-6 &rsaquo; <strong>Semua Jadwal (11 Bagian)</strong>";
+          mobileHeaderSub.textContent = "Mode Lihat Semua (11 Bagian)";
+          desktopPager.style.display = "none";
+          mobileBottomBar.classList.add("is-hidden-all");
+          toggleBtn.classList.add("is-active-mode");
+          toggleText.textContent = "Kembali ke Per Halaman";
+        } else {
+          container.innerHTML = buildPageCard(currentPage);
+          breadcrumb.innerHTML = "IAICP ke-6 &rsaquo; <strong>" + esc(currentPage.navTitle) + "</strong>";
+          mobileHeaderSub.textContent = currentPage.navTitle + " · " + currentPage.navMeta;
+          desktopPager.style.display = "";
+          mobileBottomBar.classList.remove("is-hidden-all");
+          toggleBtn.classList.remove("is-active-mode");
+          toggleText.textContent = "Lihat Semua";
+
+          const isFirst = state.activeIndex === 0;
+          const isLast = state.activeIndex === PAGES.length - 1;
+          const posLabel = currentPage.shortPos + " · " + (state.activeIndex + 1) + "/" + PAGES.length;
+
+          document.getElementById("prevPageBtn").disabled = isFirst;
+          document.getElementById("nextPageBtn").disabled = isLast;
+          document.getElementById("desktopPagerStatus").textContent = posLabel;
+
+          document.getElementById("mobPrevBtn").disabled = isFirst;
+          document.getElementById("mobNextBtn").disabled = isLast;
+          document.getElementById("mobPosText").textContent = posLabel;
+        }
+
+        renderSidebarAndPills();
+      }
+
+      /* ======================================================================
+         NAVIGATION & DRAWER
+         ====================================================================== */
+      function openDrawer() {
+        document.getElementById("sidebar").classList.add("is-open");
+        document.getElementById("drawerBackdrop").classList.add("is-visible");
+        document.body.classList.add("drawer-open");
+      }
+
+      function closeDrawer() {
+        document.getElementById("sidebar").classList.remove("is-open");
+        document.getElementById("drawerBackdrop").classList.remove("is-visible");
+        document.body.classList.remove("drawer-open");
+      }
+
+      function goToPage(idx) {
+        if (idx < 0 || idx >= PAGES.length) return;
+        state.activeIndex = idx;
+        state.viewAll = false;
+        renderApp();
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ======================================================================
+         REAL-TIME GLOBAL SEARCH
+         ====================================================================== */
+      function performSearch(query) {
+        const box = document.getElementById("searchResultsBox");
+        const clearBtn = document.getElementById("clearSearchBtn");
+        const q = (query || "").trim().toLowerCase();
+
+        clearBtn.classList.toggle("is-visible", q.length > 0);
+        if (!q) {
+          box.classList.remove("is-visible");
+          box.innerHTML = "";
+          return;
+        }
+
+        const results = [];
+        PAGES.forEach(function (p, idx) {
+          const headText = (p.navTitle + " " + p.title + " " + p.subtitle + " " + (p.meta || []).join(" ")).toLowerCase();
+          if (headText.indexOf(q) !== -1) {
+            results.push({ idx: idx, page: p.navTitle, text: p.title });
+          }
+
+          if (p.activities) {
+            p.activities.forEach(function (act) {
+              if ((act.time + " " + act.title + " " + act.note).toLowerCase().indexOf(q) !== -1) {
+                results.push({
+                  idx: idx,
+                  page: p.navTitle,
+                  text: (act.time ? act.time + " — " : "") + act.title
+                });
+              }
+            });
+          }
+
+          if (p.type === "checklist") {
+            CHECKLIST_ITEMS.forEach(function (item) {
+              if ((item.title + " " + item.desc).toLowerCase().indexOf(q) !== -1) {
+                results.push({ idx: idx, page: "Pre-Departure", text: item.title });
+              }
+            });
+          }
+        });
+
+        if (results.length === 0) {
+          box.innerHTML = '<div class="sr-empty">Tidak ada hasil untuk "' + esc(query) + '"</div>';
+        } else {
+          box.innerHTML = results.slice(0, 14).map(function (r) {
+            return (
+              '<button type="button" class="search-result-item" data-search-idx="' + r.idx + '">' +
+                '<span class="sr-page">' + esc(r.page) + "</span>" +
+                '<span class="sr-text">' + esc(r.text) + "</span>" +
+              "</button>"
+            );
+          }).join("");
+        }
+
+        box.classList.add("is-visible");
+      }
+
+      /* ======================================================================
+         PRINT ALL 11 SECTIONS SAFELY
+         ====================================================================== */
+      function handlePrint() {
+        const wasSingle = !state.viewAll;
+        if (wasSingle) {
+          state.viewAll = true;
+          renderApp();
+        }
+        setTimeout(function () {
+          window.print();
+          if (wasSingle) {
+            setTimeout(function () {
+              state.viewAll = false;
+              renderApp();
+            }, 300);
+          }
+        }, 120);
+      }
+
+      /* ======================================================================
+         INIT & EVENT LISTENERS
+         ====================================================================== */
+      document.addEventListener("DOMContentLoaded", function () {
+        loadChecklist();
+        renderApp();
+
+        // Sidebar clicks
+        document.getElementById("sidebarNavList").addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-nav-idx]");
+          if (!btn) return;
+          const idx = parseInt(btn.getAttribute("data-nav-idx"), 10);
+          if (state.viewAll) {
+            closeDrawer();
+            const el = document.getElementById(PAGES[idx].id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            goToPage(idx);
+          }
+        });
+
+        // Mobile Quick-Jump Pill Bar clicks
+        document.getElementById("quickPillBar").addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-pill-idx]");
+          if (!btn) return;
+          const idx = parseInt(btn.getAttribute("data-pill-idx"), 10);
+          if (state.viewAll) {
+            const el = document.getElementById(PAGES[idx].id);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            goToPage(idx);
+          }
+        });
+
+        // Page content delegation (Summary jump cards & Checklist)
+        document.getElementById("pageContent").addEventListener("click", function (e) {
+          const jump = e.target.closest("[data-jump-idx]");
+          if (jump) {
+            goToPage(parseInt(jump.getAttribute("data-jump-idx"), 10));
+          }
+        });
+
+        document.getElementById("pageContent").addEventListener("change", function (e) {
+          const chk = e.target.closest("[data-check-id]");
+          if (!chk) return;
+          state.checklist[chk.getAttribute("data-check-id")] = chk.checked;
+          saveChecklist();
+          renderApp();
+        });
+
+        // Prev / Next buttons (Desktop & Mobile)
+        document.getElementById("prevPageBtn").addEventListener("click", function () { goToPage(state.activeIndex - 1); });
+        document.getElementById("nextPageBtn").addEventListener("click", function () { goToPage(state.activeIndex + 1); });
+        document.getElementById("mobPrevBtn").addEventListener("click", function () { goToPage(state.activeIndex - 1); });
+        document.getElementById("mobNextBtn").addEventListener("click", function () { goToPage(state.activeIndex + 1); });
+
+        // Keyboard Left / Right navigation on Laptop
+        document.addEventListener("keydown", function (e) {
+          if (state.viewAll) return;
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+          if (tag === "input" || tag === "textarea") return;
+          if (e.key === "ArrowRight") goToPage(state.activeIndex + 1);
+          else if (e.key === "ArrowLeft") goToPage(state.activeIndex - 1);
+        });
+
+        // Toggle View All
+        function toggleViewAll() {
+          state.viewAll = !state.viewAll;
+          renderApp();
+          closeDrawer();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        document.getElementById("toggleViewModeBtn").addEventListener("click", toggleViewAll);
+        document.getElementById("mobileToggleAllBtn").addEventListener("click", toggleViewAll);
+
+        // Print
+        document.getElementById("printPdfBtn").addEventListener("click", handlePrint);
+        document.getElementById("mobilePrintBtn").addEventListener("click", handlePrint);
+
+        // Drawer
+        document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
+        document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+        document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+
+        // Search
+        const searchInput = document.getElementById("globalSearch");
+        searchInput.addEventListener("input", function (e) {
+          performSearch(e.target.value);
+        });
+
+        document.getElementById("clearSearchBtn").addEventListener("click", function () {
+          searchInput.value = "";
+          performSearch("");
+          searchInput.focus();
+        });
+
+        document.getElementById("searchResultsBox").addEventListener("click", function (e) {
+          const item = e.target.closest("[data-search-idx]");
+          if (!item) return;
+          const idx = parseInt(item.getAttribute("data-search-idx"), 10);
+          searchInput.value = "";
+          performSearch("");
+          goToPage(idx);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
